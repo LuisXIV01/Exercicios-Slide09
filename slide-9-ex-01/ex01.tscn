@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://c2nkpuhgp14id"]
+
+[ext_resource type="Script" uid="uid://roxsj3l46mwb" path="res://ex_01.gd" id="1_gcrma"]
+
+[node name="Node2D" type="Node2D"]
+texture_repeat = 2
+script = ExtResource("1_gcrma")

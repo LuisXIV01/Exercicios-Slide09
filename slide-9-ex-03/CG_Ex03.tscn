@@ -1,0 +1,117 @@
+[gd_scene load_steps=14 format=3 uid="uid://c8fe7b6o5fa0f"]
+
+[ext_resource type="Script" uid="uid://du50gc1rh0kdv" path="res://Player_Ex03.gd" id="1_ut18f"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_4nw7m"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_ydbn5"]
+albedo_color = Color(0.22352941, 0.3647059, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_d8m7s"]
+material = SubResource("ORMMaterial3D_ydbn5")
+size = Vector2(50, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4nw7m"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_d8m7s"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_7rn6y"]
+albedo_color = Color(0.654902, 0.1882353, 0.5647059, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4nw7m"]
+material = SubResource("ORMMaterial3D_7rn6y")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d8m7s"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_eaf8j"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_h4pvb"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6pj3j"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_x8pdo"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.69961226, -0.5423599, 0.4651758, -0.50241655, 0.08950755, 0.8599804, -0.5080556, -0.8353648, -0.20986995, 0, 5.6138496, -2.7762585)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.77764744, -0.24937493, -0.5771277, 0.61076736, 0.081969604, 0.7875559, -0.1490897, -0.9649317, 0.21605349, 0, 5.6138496, -2.7762585)
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("WorldBoundaryShape3D_4nw7m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0041291714, 0.013685226, -0.009104729)
+mesh = SubResource("PlaneMesh_d8m7s")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+script = ExtResource("1_ut18f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+shape = SubResource("BoxShape3D_4nw7m")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D"]
+mesh = SubResource("BoxMesh_d8m7s")
+
+[node name="CameraRig" type="Node3D" parent="CharacterBody3D"]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028761923, 0.8265774, 1.5822573)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 10, 2.5846267, 1.8898563, -3.394)
+mesh = SubResource("BoxMesh_4nw7m")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 10, 2.5846267, 1.8898563, -3.394)
+shape = SubResource("ConvexPolygonShape3D_d8m7s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 15, -2.0618873, 1.8898563, -5.903063)
+mesh = SubResource("BoxMesh_4nw7m")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 15, -2.0618873, 1.8898563, -5.903063)
+shape = SubResource("ConvexPolygonShape3D_eaf8j")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 15, 7.5087113, 1.8898563, -5.903063)
+mesh = SubResource("BoxMesh_4nw7m")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 15, 7.5087113, 1.8898563, -5.903063)
+shape = SubResource("ConvexPolygonShape3D_h4pvb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(-2.1855694e-08, 0, 5, 0, 5, 0, -0.5, 0, -2.1855695e-07, 0.33446956, 1.8881598, 1.3615934)
+mesh = SubResource("BoxMesh_4nw7m")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(-2.1855694e-08, 0, 5, 0, 5, 0, -0.5, 0, -2.1855695e-07, 0.33446956, 1.8881598, 1.3615934)
+shape = SubResource("ConvexPolygonShape3D_6pj3j")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(-2.1855694e-08, 0, 10, 0, 5, 0, -0.5, 0, -4.371139e-07, 2.7437556, 1.8881598, -13.141514)
+mesh = SubResource("BoxMesh_4nw7m")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(-2.1855694e-08, 0, 10, 0, 5, 0, -0.5, 0, -4.371139e-07, 2.7437556, 1.8881598, -13.141514)
+shape = SubResource("ConvexPolygonShape3D_x8pdo")

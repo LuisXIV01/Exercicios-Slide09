@@ -1,0 +1,125 @@
+[gd_scene load_steps=16 format=3 uid="uid://cfgwcb4xpkjjh"]
+
+[ext_resource type="Script" path="res://Player_Ex04.gd" id="1_5ki4r"]
+[ext_resource type="Script" uid="uid://dfl00mrjnibnb" path="res://LuzDinamica.gd" id="2_mohfm"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_56ik4"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_4nw7m"]
+albedo_color = Color(0.22352941, 0.3647059, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_txqc2"]
+material = SubResource("ORMMaterial3D_4nw7m")
+size = Vector2(50, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ox4eh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_txqc2"]
+metallic = 1.0
+roughness = 0.53
+
+[sub_resource type="BoxMesh" id="BoxMesh_m5wwf"]
+material = SubResource("StandardMaterial3D_txqc2")
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_d8m7s"]
+albedo_color = Color(0.95896834, 0.80207163, 0.91295093, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_53egy"]
+material = SubResource("ORMMaterial3D_d8m7s")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0pk0w"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7djvv"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7hgh2"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_h8n2t"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_l5vi1"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("WorldBoundaryShape3D_56ik4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0041291714, 0.013685226, -0.009104729)
+mesh = SubResource("PlaneMesh_txqc2")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+script = ExtResource("1_5ki4r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+shape = SubResource("BoxShape3D_ox4eh")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D"]
+mesh = SubResource("BoxMesh_m5wwf")
+
+[node name="CameraRig" type="Node3D" parent="CharacterBody3D"]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="CharacterBody3D/CameraRig"]
+transform = Transform3D(1, -1.6298177e-09, -1.4901165e-08, 1.476727e-08, -0.06362653, 0.99797386, -2.5746245e-09, -0.99797386, -0.06362653, 0.6185994, 2.2745297, -0.8009863)
+script = ExtResource("2_mohfm")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028761923, 0.8265774, 1.5822573)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 10, 2.5846267, 1.8898563, -3.394)
+mesh = SubResource("BoxMesh_53egy")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 10, 2.5846267, 1.8898563, -3.394)
+shape = SubResource("ConvexPolygonShape3D_0pk0w")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 15, -2.0618873, 1.8898563, -5.903063)
+mesh = SubResource("BoxMesh_53egy")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 15, -2.0618873, 1.8898563, -5.903063)
+shape = SubResource("ConvexPolygonShape3D_7djvv")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 15, 7.5087113, 1.8898563, -5.903063)
+mesh = SubResource("BoxMesh_53egy")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 5, 0, 0, 0, 15, 7.5087113, 1.8898563, -5.903063)
+shape = SubResource("ConvexPolygonShape3D_7hgh2")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(-2.1855694e-08, 0, 5, 0, 5, 0, -0.5, 0, -2.1855695e-07, 0.33446956, 1.8881598, 1.3615934)
+mesh = SubResource("BoxMesh_53egy")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(-2.1855694e-08, 0, 5, 0, 5, 0, -0.5, 0, -2.1855695e-07, 0.33446956, 1.8881598, 1.3615934)
+shape = SubResource("ConvexPolygonShape3D_h8n2t")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(-2.1855694e-08, 0, 10, 0, 5, 0, -0.5, 0, -4.371139e-07, 2.7437556, 1.8881598, -13.141514)
+mesh = SubResource("BoxMesh_53egy")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(-2.1855694e-08, 0, 10, 0, 5, 0, -0.5, 0, -4.371139e-07, 2.7437556, 1.8881598, -13.141514)
+shape = SubResource("ConvexPolygonShape3D_l5vi1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.770214, -3.8684475)
+light_energy = 0.175
